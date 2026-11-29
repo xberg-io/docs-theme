@@ -8,6 +8,12 @@ export interface XbergStarlightOptions {
   description?: string;
   /** GitHub repo URL — drives the default GitHub social link alongside Discord and LinkedIn. */
   githubUrl?: string;
+  /**
+   * GitHub Sponsors (or other funding) URL behind the default heart icon in the
+   * social links. Defaults to the xberg-io organization listing; an empty string
+   * removes the icon.
+   */
+  sponsorUrl?: string;
   /** `editLink.baseUrl`, e.g. `https://github.com/xberg-io/<repo>/edit/main/docs-site/`. */
   editBaseUrl?: string;
   /** OG/Twitter card image URL. Defaults to the shared xberg OG card on jsDelivr. */

@@ -62,6 +62,7 @@ in the brand stylesheet, the CDN logo (`SiteTitle` override), and the favicon/OG
 | `title` (required)                  | —                                    | Tab title + product name beside the nav icon.          |
 | `description`                       | —                                    | Meta / social description.                             |
 | `githubUrl`                         | —                                    | Drives the default GitHub social link.                 |
+| `sponsorUrl`                        | xberg-io sponsors listing            | Heart icon in the social links; `""` hides it.         |
 | `editBaseUrl`                       | —                                    | `editLink.baseUrl`.                                    |
 | `ogImage`                           | shared OG card on jsDelivr           | OG/Twitter image URL.                                  |
 | `googleAnalyticsId`                 | `G-8G4NQW55PF`                       | Canonical shared GA4 property.                         |
@@ -74,6 +75,44 @@ in the brand stylesheet, the CDN logo (`SiteTitle` override), and the favicon/OG
 
 Brand assets are pulled from [`xberg-io/assets`](https://github.com/xberg-io/assets) via jsDelivr
 (`@v1`); nothing is bundled, so a brand refresh reaches every site once an assets release moves `v1`.
+
+## Sponsorship
+
+Every site gets a **Sponsor** heart in its social links, pointing at the shared
+[GitHub Sponsors listing](https://github.com/sponsors/xberg-io). Override the target with
+`sponsorUrl`, or pass `social` to replace those links entirely.
+
+The [tier list and sponsor registry](src/data/sponsors.json) are single-source here, so one edit
+reaches every docs site. Each entry is:
+
+```json
+{
+  "name": "Acme",
+  "url": "https://acme.example",
+  "tier": "gold",
+  "logo": "https://cdn.jsdelivr.net/gh/xberg-io/assets@v1/sponsors/acme.svg",
+  "description": "One line."
+}
+```
+
+`logo` and `description` are optional; without a logo the component renders the name as a wordmark.
+
+[`src/components/Sponsors.astro`](src/components/Sponsors.astro) renders it in two shapes:
+
+```mdx
+---
+title: Sponsor Xberg
+---
+
+import Sponsors from "@xberg-io/docs-theme/components/Sponsors.astro";
+
+<Sponsors variant="page" product="Xberg" />       <!-- tiers, sponsors, call to action -->
+<Sponsors variant="homepage" product="Xberg" />   <!-- compact strip for a landing page -->
+```
+
+`variant="page"` belongs on a `/sponsor` page (add it to the sidebar yourself); `variant="homepage"`
+is the compact strip for a landing page and shows gold sponsors. Both render a call to action, and
+both handle an empty registry without leaving an empty section behind.
 
 ## Develop
 

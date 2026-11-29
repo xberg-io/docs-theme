@@ -1,0 +1,24 @@
+{
+  "url": "https://github.com/sponsors/xberg-io",
+  "tiers": [
+    {
+      "id": "gold",
+      "name": "Gold",
+      "price": "$500/month",
+      "placement": "Logo and a one-line description near the top of the flagship README, placement on the docs homepage, and a mention in the release notes."
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "price": "$300/month",
+      "placement": "A larger logo in the flagship README and placement on the docs site."
+    },
+    {
+      "id": "bronze",
+      "name": "Bronze",
+      "price": "$150/month",
+      "placement": "Your logo and a link in the flagship README's Sponsors section."
+    }
+  ],
+  "sponsors": []
+}

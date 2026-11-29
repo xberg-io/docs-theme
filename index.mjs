@@ -10,6 +10,7 @@ const FAVICON = `${CDN}/docs/app-icon.svg`;
 const DEFAULT_OG_IMAGE = `${CDN}/social/open-graph-card.png`;
 const DISCORD_URL = "https://discord.gg/xt9WY3GnKR";
 const LINKEDIN_URL = "https://www.linkedin.com/company/xberg-io";
+const SPONSORS_URL = "https://github.com/sponsors/xberg-io";
 
 /** @param {string | undefined} gaId @param {string | undefined} adsId */
 function analyticsHead(gaId, adsId) {
@@ -48,10 +49,10 @@ function socialHead(ogImage) {
 
 /**
  * Build a Starlight config carrying the shared xberg.io brand: cream/deep-purple
- * surfaces, Geist typography, CDN logos/favicons, canonical analytics, and OG defaults.
+ * surfaces, Geist typography, CDN logos/favicons, canonical analytics, the
+ * GitHub Sponsors link in the social icons, and OG defaults.
  * Wrap the result with `starlight()` in your `astro.config`:
- *
- * ```js
+ * * ```js
  * import starlight from "@astrojs/starlight";
  * import starlightLlmsTxt from "starlight-llms-txt";
  * import { xbergStarlightConfig } from "@xberg-io/docs-theme";
@@ -79,6 +80,8 @@ export function xbergStarlightConfig(options) {
     description,
     githubUrl,
     editBaseUrl,
+    /** Empty string removes the sponsor icon; any other string replaces the org listing. */
+    sponsorUrl = SPONSORS_URL,
     ogImage = DEFAULT_OG_IMAGE,
     googleAnalyticsId = DEFAULT_GA_ID,
     googleAdsId = DEFAULT_ADS_ID,
@@ -93,6 +96,7 @@ export function xbergStarlightConfig(options) {
 
   const defaultSocial = [
     ...(githubUrl ? [{ icon: "github", label: "GitHub", href: githubUrl }] : []),
+    ...(sponsorUrl ? [{ icon: "heart", label: "Sponsor", href: sponsorUrl }] : []),
     { icon: "discord", label: "Discord", href: DISCORD_URL },
     { icon: "linkedin", label: "LinkedIn", href: LINKEDIN_URL },
   ];

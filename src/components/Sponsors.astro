@@ -1,0 +1,289 @@
+---
+import data from "../data/sponsors.json";
+
+interface Props {
+  /** `page` is the full offer for a sponsor page; `homepage` is the compact strip for a landing page. */
+  variant?: "page" | "homepage";
+  /** Product name used in the call to action. */
+  product?: string;
+}
+
+/**
+ * @typedef {object} Sponsor
+ * @property {string} name
+ * @property {string} url
+ * @property {"gold" | "silver" | "bronze"} tier
+ * @property {string} [logo] Absolute or jsDelivr URL to a light-mode logo.
+ * @property {string} [description] One line, shown for gold sponsors.
+ */
+
+/** @type {{ url: string, tiers: Array<{ id: string, name: string, price: string, placement: string }>, sponsors: Sponsor[] }} */
+const sponsors = data;
+
+const { variant = "page", product = "Xberg" } = Astro.props;
+
+/** @param {string} tier */
+const ofTier = (tier) => sponsors.sponsors.filter((sponsor) => sponsor.tier === tier);
+const funded = sponsors.sponsors.length > 0;
+const homepageSponsors = ofTier("gold");
+---
+
+{variant === "homepage" ? (
+  <section class="xb-sponsors xb-sponsors-homepage" aria-label="Sponsors">
+    <div class="xb-sponsors-bar">
+      <div class="xb-sponsors-pitch">
+        <p class="xb-sponsors-eyebrow">Sponsors</p>
+        {homepageSponsors.length > 0 ? (
+          <ul class="xb-sponsors-homepage-list">
+            {homepageSponsors.map((sponsor) => (
+              <li>
+                <a class="xb-sponsor-homepage" href={sponsor.url}>
+                  {sponsor.logo ? <img src={sponsor.logo} alt={sponsor.name} loading="lazy" /> : (
+                     <span class="xb-sponsor-name">{sponsor.name}</span>
+                   )}
+                  {sponsor.description && <span class="xb-sponsor-description">{sponsor.description}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+           <p class="xb-sponsors-empty">
+             {product} is built in the open. Sponsors keep it MIT, the benchmarks honest, and the releases coming.
+           </p>
+         )}
+      </div>
+      <a class="xb-button xb-sponsor-cta" href={sponsors.url}>
+        Sponsor {product} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+) : (
+   <section class="xb-sponsors xb-sponsors-page" aria-label="Sponsors">
+     {funded ? (
+       <div class="xb-sponsor-wall">
+         {sponsors.tiers.map((tier) => (ofTier(tier.id).length > 0 ? (
+           <div class="xb-sponsor-row">
+             <p class="xb-sponsor-tier-label">{tier.name}</p>
+             <ul class="xb-sponsor-list">
+               {ofTier(tier.id).map((sponsor) => (
+                 <li>
+                   <a class="xb-sponsor" href={sponsor.url}>
+                     {sponsor.logo ? <img src={sponsor.logo} alt={sponsor.name} loading="lazy" /> : (
+                        <span class="xb-sponsor-name">{sponsor.name}</span>
+                      )}
+                     {sponsor.description && <span class="xb-sponsor-description">{sponsor.description}</span>}
+                   </a>
+                 </li>
+               ))}
+             </ul>
+           </div>
+         ) : null))}
+       </div>
+     ) : (
+        <p class="xb-sponsors-empty">
+          No sponsors yet. A spot here funds the maintenance, benchmarks, and releases behind {product}.
+        </p>
+      )}
+
+     <ul class="xb-tiers">
+       {sponsors.tiers.map((tier) => (
+         <li class="xb-tier">
+           <p class="xb-tier-head">
+             <span class="xb-tier-name">{tier.name}</span>
+             <span class="xb-tier-price">{tier.price}</span>
+           </p>
+           <p class="xb-tier-placement">{tier.placement}</p>
+         </li>
+       ))}
+     </ul>
+
+     <a class="xb-button xb-button-primary xb-sponsor-cta" href={sponsors.url}>
+       Sponsor {product} on GitHub <span aria-hidden="true">→</span>
+     </a>
+   </section>
+ )}
+
+<style>
+.xb-sponsors {
+  color: var(--sl-color-white);
+}
+
+.xb-sponsors-page {
+  display: grid;
+  gap: 1.75rem;
+  margin-block: 2rem;
+}
+
+.xb-sponsors-homepage {
+  width: min(100% - 3rem, 76rem);
+  margin: 0 auto;
+  padding-block: 2.25rem;
+  border-top: 1px solid var(--xb-border);
+  border-bottom: 1px solid var(--xb-border);
+}
+
+.xb-sponsors-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.xb-sponsors-pitch {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 44rem;
+}
+
+.xb-sponsors-eyebrow {
+  margin: 0;
+  color: var(--sl-color-accent);
+  font-family: var(--sl-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xb-sponsors-empty {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  line-height: 1.6;
+}
+
+.xb-sponsors-homepage-list,
+.xb-sponsor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xb-sponsor-homepage,
+.xb-sponsor {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--xb-border);
+  color: var(--sl-color-white);
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.xb-sponsor-homepage:hover,
+.xb-sponsor:hover {
+  background: color-mix(in oklch, var(--sl-color-accent) 6%, transparent);
+  border-color: color-mix(in oklch, var(--sl-color-accent) 55%, var(--xb-border));
+}
+
+.xb-sponsor-homepage img,
+.xb-sponsor img {
+  max-height: 1.6rem;
+  width: auto;
+}
+
+.xb-sponsor-name {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.xb-sponsor-description {
+  color: var(--sl-color-gray-2);
+  font-size: 0.85rem;
+}
+
+.xb-sponsor-wall {
+  display: grid;
+  gap: 1rem;
+}
+
+.xb-sponsor-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--xb-border);
+}
+
+.xb-sponsor-tier-label {
+  margin: 0;
+  color: var(--sl-color-gray-3);
+  font-family: var(--sl-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.xb-tiers {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--xb-border);
+  list-style: none;
+}
+
+.xb-tier {
+  padding: 1rem 1.1rem;
+  background: color-mix(in oklch, var(--xb-panel) 42%, transparent);
+}
+
+.xb-tier + .xb-tier {
+  border-top: 1px solid var(--xb-border);
+}
+
+.xb-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.xb-tier-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.xb-tier-price {
+  color: var(--sl-color-accent-high);
+  font-family: var(--sl-font-mono);
+  font-size: 0.8rem;
+}
+
+:global([data-theme="dark"]) .xb-tier-price {
+  color: var(--sl-color-accent);
+}
+
+.xb-tier-placement {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.xb-sponsor-cta {
+  justify-self: start;
+  text-decoration: none;
+}
+
+@media (max-width: 49.99rem) {
+  .xb-sponsors-homepage {
+    width: min(100% - 2rem, 76rem);
+  }
+
+  .xb-sponsor-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+</style>

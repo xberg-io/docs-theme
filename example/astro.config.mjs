@@ -18,6 +18,7 @@ export default defineConfig({
           { label: "Home", link: "/" },
           { label: "Get Started", items: [{ autogenerate: { directory: "get-started" } }] },
           { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },
+          { label: "Sponsor", link: "/sponsor/" },
         ],
       }),
     ),

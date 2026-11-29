@@ -5,6 +5,8 @@ template: splash
 pagefind: false
 ---
 
+import Sponsors from "@xberg-io/docs-theme/components/Sponsors.astro";
+
 <div className="xb-landing">
   <section className="xb-landing-hero">
     <div className="xb-landing-copy">
@@ -68,6 +70,8 @@ pagefind: false
       <li><div><h3>Write</h3><p>Focus on the documentation. The system handles presentation.</p></div></li>
     </ol>
   </section>
+
+  <Sponsors variant="homepage" product="the theme" />
 
   <section className="xb-landing-cta">
     <p className="xb-eyebrow">Make it yours</p>
