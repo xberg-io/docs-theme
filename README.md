@@ -83,19 +83,21 @@ Every site gets a **Sponsor** heart in its social links, pointing at the shared
 `sponsorUrl`, or pass `social` to replace those links entirely.
 
 The [tier list and sponsor registry](src/data/sponsors.json) are single-source here, so one edit
-reaches every docs site. Each entry is:
+reaches every docs site. The `org` tier shows on every site; each library tier carries a `project`
+(the library slug) and shows only on that library's site. Each sponsor entry is:
 
 ```json
 {
   "name": "Acme",
   "url": "https://acme.example",
-  "tier": "gold",
+  "tier": "org",
   "logo": "https://cdn.jsdelivr.net/gh/xberg-io/assets@v1/sponsors/acme.svg",
   "description": "One line."
 }
 ```
 
-`logo` and `description` are optional; without a logo the component renders the name as a wordmark.
+`tier` is a tier id. `logo` and `description` are optional; without a logo the component renders
+the name as a wordmark.
 
 [`src/components/Sponsors.astro`](src/components/Sponsors.astro) renders it in two shapes:
 
@@ -111,8 +113,10 @@ import Sponsors from "@xberg-io/docs-theme/components/Sponsors.astro";
 ```
 
 `variant="page"` belongs on a `/sponsor` page (add it to the sidebar yourself); `variant="homepage"`
-is the compact strip for a landing page and shows gold sponsors. Both render a call to action, and
-both handle an empty registry without leaving an empty section behind.
+is the compact strip for a landing page and shows org sponsors, then the library's own sponsors. Both
+show only the org tier and the tier whose `project` matches the `project` prop, which defaults to
+`product` lowercased (pass it when the two differ). Both render a call to action, and both handle an
+empty registry without leaving an empty section behind.
 
 ## Develop
 

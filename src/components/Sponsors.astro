@@ -6,26 +6,39 @@ interface Props {
   variant?: "page" | "homepage";
   /** Product name used in the call to action. */
   product?: string;
+  /** Library slug whose tier is shown beside the org tier. Defaults to `product` lowercased. */
+  project?: string;
 }
+
+/**
+ * @typedef {object} Tier
+ * @property {string} id
+ * @property {string} name
+ * @property {string} price
+ * @property {string} placement
+ * @property {string} [project] Library slug; absent on tiers shown on every site.
+ */
 
 /**
  * @typedef {object} Sponsor
  * @property {string} name
  * @property {string} url
- * @property {"gold" | "silver" | "bronze"} tier
+ * @property {string} tier Id of a tier in `tiers`.
  * @property {string} [logo] Absolute or jsDelivr URL to a light-mode logo.
- * @property {string} [description] One line, shown for gold sponsors.
+ * @property {string} [description] One line shown beside the logo.
  */
 
-/** @type {{ url: string, tiers: Array<{ id: string, name: string, price: string, placement: string }>, sponsors: Sponsor[] }} */
+/** @type {{ url: string, tiers: Tier[], sponsors: Sponsor[] }} */
 const sponsors = data;
 
 const { variant = "page", product = "Xberg" } = Astro.props;
+const project = Astro.props.project ?? product.toLowerCase();
 
+const tiers = sponsors.tiers.filter((tier) => !tier.project || tier.project === project);
 /** @param {string} tier */
 const ofTier = (tier) => sponsors.sponsors.filter((sponsor) => sponsor.tier === tier);
-const funded = sponsors.sponsors.length > 0;
-const homepageSponsors = ofTier("gold");
+const visibleSponsors = tiers.flatMap((tier) => ofTier(tier.id));
+const funded = visibleSponsors.length > 0;
 ---
 
 {variant === "homepage" ? (
@@ -33,9 +46,9 @@ const homepageSponsors = ofTier("gold");
     <div class="xb-sponsors-bar">
       <div class="xb-sponsors-pitch">
         <p class="xb-sponsors-eyebrow">Sponsors</p>
-        {homepageSponsors.length > 0 ? (
+        {visibleSponsors.length > 0 ? (
           <ul class="xb-sponsors-homepage-list">
-            {homepageSponsors.map((sponsor) => (
+            {visibleSponsors.map((sponsor) => (
               <li>
                 <a class="xb-sponsor-homepage" href={sponsor.url}>
                   {sponsor.logo ? <img src={sponsor.logo} alt={sponsor.name} loading="lazy" /> : (
@@ -61,7 +74,7 @@ const homepageSponsors = ofTier("gold");
    <section class="xb-sponsors xb-sponsors-page" aria-label="Sponsors">
      {funded ? (
        <div class="xb-sponsor-wall">
-         {sponsors.tiers.map((tier) => (ofTier(tier.id).length > 0 ? (
+         {tiers.map((tier) => (ofTier(tier.id).length > 0 ? (
            <div class="xb-sponsor-row">
              <p class="xb-sponsor-tier-label">{tier.name}</p>
              <ul class="xb-sponsor-list">
@@ -86,7 +99,7 @@ const homepageSponsors = ofTier("gold");
       )}
 
      <ul class="xb-tiers">
-       {sponsors.tiers.map((tier) => (
+       {tiers.map((tier) => (
          <li class="xb-tier">
            <p class="xb-tier-head">
              <span class="xb-tier-name">{tier.name}</span>

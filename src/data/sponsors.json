@@ -2,22 +2,59 @@
   "url": "https://github.com/sponsors/xberg-io",
   "tiers": [
     {
-      "id": "gold",
-      "name": "Gold",
+      "id": "org",
+      "name": "Org sponsor",
       "price": "$500/month",
-      "placement": "Logo and a one-line description near the top of the flagship README, placement on the docs homepage, and a mention in the release notes."
+      "placement": "Your logo and a link in the README of every xberg-io library and on every documentation site, plus a mention in the release notes."
     },
     {
-      "id": "silver",
-      "name": "Silver",
-      "price": "$300/month",
-      "placement": "A larger logo in the flagship README and placement on the docs site."
+      "id": "xberg",
+      "name": "xberg sponsor",
+      "price": "$250/month",
+      "placement": "Your logo and a link in the xberg README and on docs.xberg.io.",
+      "project": "xberg"
     },
     {
-      "id": "bronze",
-      "name": "Bronze",
-      "price": "$150/month",
-      "placement": "Your logo and a link in the flagship README's Sponsors section."
+      "id": "html-to-markdown",
+      "name": "html-to-markdown sponsor",
+      "price": "$100/month",
+      "placement": "Your logo and a link in the html-to-markdown README and on docs.html-to-markdown.xberg.io.",
+      "project": "html-to-markdown"
+    },
+    {
+      "id": "crawlberg",
+      "name": "crawlberg sponsor",
+      "price": "$100/month",
+      "placement": "Your logo and a link in the crawlberg README and on docs.crawlberg.xberg.io.",
+      "project": "crawlberg"
+    },
+    {
+      "id": "liter-llm",
+      "name": "liter-llm sponsor",
+      "price": "$100/month",
+      "placement": "Your logo and a link in the liter-llm README and on docs.liter-llm.xberg.io.",
+      "project": "liter-llm"
+    },
+    {
+      "id": "tree-sitter-language-pack",
+      "name": "tree-sitter-language-pack sponsor",
+      "price": "$100/month",
+      "placement": "Your logo and a link in the tree-sitter-language-pack README and on docs.tree-sitter-language-pack.xberg.io.",
+      "project": "tree-sitter-language-pack"
+    },
+    {
+      "id": "alef",
+      "name": "alef sponsor",
+      "price": "$50/month",
+      "placement": "Your logo and a link in the alef README.",
+      "project": "alef"
+    },
+    {
+      "id": "sceptre",
+      "name": "sceptre sponsor",
+      "price": "$50/month",
+      "placement": "Your logo and a link in the sceptre README and on docs.sceptre.xberg.io.",
+      "project": "sceptre"
     }
   ],
   "sponsors": []
