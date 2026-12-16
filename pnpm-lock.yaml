@@ -186,7 +186,7 @@ importers:
   .:
     dependencies:
       '@astrojs/starlight':
-        specifier: '>=0.41.0'
+        specifier: '>=0.42.0'
         version: 0.43.1(astro@7.4.12(@types/node@26.6.6)(yaml@2.9.1))
       astro:
         specifier: '>=7.0.0'
