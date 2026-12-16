@@ -39,3 +39,21 @@ export default {
   ],
 };
 ```
+
+## Diagram
+
+````md
+```mermaid
+flowchart LR
+  A[Markdown] --> B{Mermaid fence?}
+  B -- yes --> C[Diagram]
+  B -- no --> D[Code frame]
+```
+````
+
+```mermaid
+flowchart LR
+  A[Markdown] --> B{Mermaid fence?}
+  B -- yes --> C[Diagram]
+  B -- no --> D[Code frame]
+```

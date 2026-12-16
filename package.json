@@ -30,6 +30,7 @@
     "./components/SiteTitle.astro": "./src/components/SiteTitle.astro",
     "./components/Sponsors.astro": "./src/components/Sponsors.astro",
     "./sponsors.json": "./src/data/sponsors.json",
+    "./mermaid-client": "./src/mermaid/client.mjs",
     "./package.json": "./package.json"
   },
   "files": [
@@ -38,8 +39,12 @@
     "src"
   ],
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./src/mermaid/client.mjs"
   ],
+  "dependencies": {
+    "mermaid": "^12.4.1"
+  },
   "peerDependencies": {
     "@astrojs/starlight": ">=0.41.0",
     "astro": ">=7.0.0"
