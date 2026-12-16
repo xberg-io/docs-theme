@@ -2,6 +2,8 @@
  * @typedef {import("./index.d.ts").XbergStarlightOptions} XbergStarlightOptions
  */
 
+import { xbergMermaid } from "./src/mermaid/plugin.mjs";
+
 const CDN = "https://cdn.jsdelivr.net/gh/xberg-io/assets@v1";
 
 const DEFAULT_GA_ID = "G-8G4NQW55PF";
@@ -70,7 +72,8 @@ function socialHead(ogImage) {
  *
  * The consumer imports `starlight` (and any Starlight plugins) directly, so Astro
  * bundles them during config load. This helper only shapes the config object; it
- * imports nothing, so no TypeScript-entry package is pulled through node_modules.
+ * imports only the theme's own plain-JS modules, so no TypeScript-entry package is
+ * pulled through node_modules.
  *
  * @param {XbergStarlightOptions} options
  */
@@ -88,6 +91,7 @@ export function xbergStarlightConfig(options) {
     sidebar,
     social,
     plugins = [],
+    mermaid = true,
     head = [],
     customCss = [],
     components = {},
@@ -101,6 +105,7 @@ export function xbergStarlightConfig(options) {
     { icon: "linkedin", label: "LinkedIn", href: LINKEDIN_URL },
   ];
   const resolvedSocial = social ?? defaultSocial;
+  const resolvedPlugins = [...(mermaid ? [xbergMermaid()] : []), ...plugins];
 
   return {
     ...starlightOverrides,
@@ -112,7 +117,7 @@ export function xbergStarlightConfig(options) {
     customCss: ["@xberg-io/docs-theme/styles/brand.css", ...customCss],
     components: { SiteTitle: "@xberg-io/docs-theme/components/SiteTitle.astro", ...components },
     head: [...faviconHead(), ...socialHead(ogImage), ...analyticsHead(googleAnalyticsId, googleAdsId), ...head],
-    ...(plugins.length ? { plugins } : {}),
+    ...(resolvedPlugins.length > 0 ? { plugins: resolvedPlugins } : {}),
     ...(sidebar ? { sidebar } : {}),
   };
 }

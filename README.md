@@ -12,8 +12,9 @@ the presentation layer around.
 pnpm add @xberg-io/docs-theme @astrojs/starlight astro starlight-llms-txt
 ```
 
-`astro` and `@astrojs/starlight` are peer dependencies. The theme itself has **no runtime
-dependencies** and no build step — it ships `.astro`/CSS source plus a plain config helper.
+`astro` and `@astrojs/starlight` are peer dependencies. The theme's one runtime dependency is
+[`mermaid`](https://mermaid.js.org), and it has no build step — it ships `.astro`/CSS source plus a
+plain config helper.
 
 ## Usage
 
@@ -70,11 +71,21 @@ in the brand stylesheet, the CDN logo (`SiteTitle` override), and the favicon/OG
 | `sidebar`                           | —                                    | Starlight sidebar.                                     |
 | `social`                            | GitHub + shared Discord and LinkedIn | Starlight social links.                                |
 | `plugins`                           | `[]`                                 | Starlight plugin instances, e.g. `starlightLlmsTxt()`. |
+| `mermaid`                           | `true`                               | Render ` ```mermaid ` fences as diagrams.              |
 | `head` / `customCss` / `components` | —                                    | Appended/merged after the theme's own.                 |
 | `starlight`                         | —                                    | Escape hatch for extra Starlight config.               |
 
 Brand assets are pulled from [`xberg-io/assets`](https://github.com/xberg-io/assets) via jsDelivr
 (`@v1`); nothing is bundled, so a brand refresh reaches every site once an assets release moves `v1`.
+
+## Mermaid diagrams
+
+A ` ```mermaid ` fence renders as a diagram with no per-site setup. At build time a Sätteri mdast
+plugin turns the fence into `<pre class="mermaid">` before Expressive Code sees it. In the browser, a
+small page script imports Mermaid only on pages that contain a diagram. It renders with brand colours
+and re-renders when the reader switches between light and dark mode. No headless browser runs at
+build time. Without JavaScript the diagram source shows as a plain block. Pass `mermaid: false` to
+keep the fences as code blocks.
 
 ## Sponsorship
 

@@ -439,6 +439,32 @@ main:not(:has(.xb-landing)) > .content-panel:first-child + .content-panel {
   background: var(--xb-ink) !important;
 }
 
+/* Mermaid diagrams. The theme page script swaps the diagram source text for
+   an SVG; until then (or without JavaScript) the source reads as a plain block. */
+.sl-markdown-content pre.mermaid {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--xb-panel);
+  border: 1px solid color-mix(in oklch, var(--xb-section-rule) 38%, var(--xb-border));
+  color: var(--sl-color-white);
+  font-family: var(--sl-font-mono);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+
+.sl-markdown-content pre.mermaid[data-rendered="true"] {
+  display: flex;
+  justify-content: center;
+  font-family: var(--sl-font);
+  font-size: 1rem;
+  line-height: normal;
+}
+
+.sl-markdown-content pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .card,
 .link-card {
   background: color-mix(in oklch, var(--xb-panel) 48%, transparent) !important;

@@ -31,6 +31,11 @@ export interface XbergStarlightOptions {
    * (Astro bundles them at load time) and pass the instances here.
    */
   plugins?: StarlightUserConfig["plugins"];
+  /**
+   * Render ` ```mermaid ` fences as diagrams in the browser, themed for light and dark mode.
+   * Defaults to `true`; `false` leaves them as code blocks.
+   */
+  mermaid?: boolean;
   /** Extra head tags, appended after the theme's favicon/OG/analytics tags. */
   head?: StarlightUserConfig["head"];
   /** Extra `customCss` entries, appended after the brand stylesheet. */
