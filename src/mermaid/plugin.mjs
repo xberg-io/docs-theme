@@ -27,11 +27,14 @@ function mermaidFences({ sourceFormat }) {
         return {
           type: "mdxJsxFlowElement",
           name: "pre",
-          attributes: [{ type: "mdxJsxAttribute", name: "class", value: "mermaid" }],
+          attributes: [
+            { type: "mdxJsxAttribute", name: "class", value: "mermaid" },
+            { type: "mdxJsxAttribute", name: "data-pagefind-ignore", value: null },
+          ],
           children: [{ type: "mdxFlowExpression", value: JSON.stringify(node.value) }],
         };
       }
-      return { type: "html", value: `<pre class="mermaid">${escapeHtml(node.value)}</pre>` };
+      return { type: "html", value: `<pre class="mermaid" data-pagefind-ignore>${escapeHtml(node.value)}</pre>` };
     },
   };
 }

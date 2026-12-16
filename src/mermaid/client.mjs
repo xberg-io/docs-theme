@@ -102,6 +102,7 @@ async function renderAll() {
   mermaid.initialize({
     startOnLoad: false,
     securityLevel: "strict",
+    suppressErrorRendering: true,
     theme: "base",
     fontFamily: FONT,
     themeVariables: { ...THEMES[theme], fontFamily: FONT },
