@@ -57,5 +57,13 @@
       "project": "sceptre"
     }
   ],
-  "sponsors": []
+  "sponsors": [
+    {
+      "name": "MangoProxy",
+      "url": "https://mangoproxy.com/prod-isp-static/?utm_source=xberg_io&utm_medium=partner&utm_campaign=xberg_io_github",
+      "tier": "xberg",
+      "logo": "https://raw.githubusercontent.com/xberg-io/xberg/main/docs-site/public/assets/sponsors/mangoproxy-light.svg",
+      "description": "Static ISP proxies. Code XBERG for 7% off."
+    }
+  ]
 }
