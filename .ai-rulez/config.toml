@@ -1,4 +1,3 @@
-
 version = "5.0"
 name = 'docs-theme'
 description = 'Shared Astro Starlight theme for the organization documentation sites'

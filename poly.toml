@@ -1,4 +1,4 @@
-required_version = ">=0.36.0"
+required_version = ">=0.40.0"
 
 [discovery]
 exclude = [
@@ -14,24 +14,10 @@ exclude = [
 stages = ["pre-commit"]
 
 [hooks.builtin]
-lint = { exclude = [
-  "**/node_modules/**",
-  "**/dist/**",
-  "**/.astro/**",
-  "**/pnpm-lock.yaml",
-  "/.ai-rulez/.generated-manifest.json",
-  "/.mcp.json",
-] }
-fmt = { exclude = [
-  "**/node_modules/**",
-  "**/dist/**",
-  "**/.astro/**",
-  "**/pnpm-lock.yaml",
-  "/.ai-rulez/.generated-manifest.json",
-  "/.mcp.json",
-] }
+lint = true
+fmt = true
 commit = { stages = ["commit-msg"] }
-file_safety = { exclude = ["**/pnpm-lock.yaml", "/.ai-rulez/.generated-manifest.json", "/.mcp.json"] }
+file_safety = true
 
 [engines.typos]
 # typos is opt-in in poly v2; this keeps the v1 default (on).
